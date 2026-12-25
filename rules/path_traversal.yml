@@ -1,0 +1,6 @@
+name: path_traversal
+type: pattern
+path: /search
+regex: \.\./
+samples:
+- ../../../../etc/passwd
