@@ -1,3 +1,4 @@
+import os
 import re
 from collections import defaultdict
 from datetime import datetime
@@ -6,7 +7,7 @@ from urllib.parse import unquote_plus
 
 import yaml
 
-RULES_DIR = Path(__file__).resolve().parent.parent / "rules"
+RULES_DIR = Path(os.getenv("RULES_DIR", Path(__file__).resolve().parent.parent / "rules"))
 
 
 def load_rules():

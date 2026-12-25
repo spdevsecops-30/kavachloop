@@ -1,0 +1,19 @@
+pipeline {
+    agent any
+    triggers { pollSCM('H/2 * * * *') }
+    stages {
+        stage('Setup') {
+            steps {
+                sh 'python3 -m venv venv && venv/bin/pip install -q -r requirements.txt'
+            }
+        }
+        stage('Test rules') {
+            steps { sh 'venv/bin/python -m pytest -q' }
+        }
+        stage('Deploy rules') {
+            steps {
+                sh 'rm -f /srv/kavachloop-rules/*.yml && cp rules/*.yml /srv/kavachloop-rules/'
+            }
+        }
+    }
+}
