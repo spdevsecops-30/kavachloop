@@ -1,0 +1,4 @@
+name: xss
+type: pattern
+path: /search
+regex: "<script|onerror\\s*=|javascript:"

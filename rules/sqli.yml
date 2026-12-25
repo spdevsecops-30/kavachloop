@@ -1,0 +1,4 @@
+name: sql_injection
+type: pattern
+path: /search
+regex: "union\\s+select|'\\s*or\\s+\\d+\\s*=\\s*\\d+"
