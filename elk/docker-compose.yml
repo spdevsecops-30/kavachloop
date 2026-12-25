@@ -1,0 +1,33 @@
+services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:9.5.7
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false   # lab only
+      - ES_JAVA_OPTS=-Xms1g -Xmx1g
+    mem_limit: 2g
+    ports: ["127.0.0.1:9200:9200"]
+    volumes: ["es_data:/usr/share/elasticsearch/data"]
+
+  kibana:
+    image: docker.elastic.co/kibana/kibana:9.5.7
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+    mem_limit: 1g
+    ports: ["127.0.0.1:5601:5601"]
+    depends_on: [elasticsearch]
+
+  filebeat:
+    image: docker.elastic.co/beats/filebeat:9.5.7
+    user: root
+    command: filebeat -e --strict.perms=false
+    mem_limit: 300m
+    volumes:
+      - ./filebeat.yml:/usr/share/filebeat/filebeat.yml:ro
+      - ../logs:/logs:ro
+      - fb_data:/usr/share/filebeat/data
+    depends_on: [elasticsearch]
+
+volumes:
+  es_data:
+  fb_data:

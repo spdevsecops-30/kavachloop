@@ -1,0 +1,13 @@
+filebeat.inputs:
+  - type: filestream
+    id: kavach-app
+    paths: ["/logs/app.log"]
+    file_identity.native: ~
+    prospector.scanner.fingerprint.enabled: false
+    parsers:
+      - ndjson:
+          target: "app"
+          add_error_key: true
+
+output.elasticsearch:
+  hosts: ["http://elasticsearch:9200"]
