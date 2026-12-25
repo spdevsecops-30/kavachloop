@@ -4,7 +4,7 @@ pipeline {
     stages {
         stage('Setup') {
             steps {
-                sh 'python3 -m venv venv && venv/bin/pip install -q -r requirements.txt'
+                sh 'python3 -m venv venv && venv/bin/pip install -q --timeout 120 --retries 10 --resume-retries 10 -r requirements.txt'
             }
         }
         stage('Test rules') {
