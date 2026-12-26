@@ -2,5 +2,5 @@ name: brute_force
 type: threshold
 path: /login
 status: 401
-max_attempts: 50
+max_attempts: 10
 window_seconds: 60
