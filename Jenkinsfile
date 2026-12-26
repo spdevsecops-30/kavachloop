@@ -11,6 +11,9 @@ pipeline {
         stage('Test rules') {
             steps { sh 'venv/bin/python -m pytest -q' }
         }
+        stage('Replay real traffic') {
+            steps { sh 'venv/bin/python -m detector.replay' }
+        }
         stage('Security scan') {
             steps {
                 sh 'trivy fs --scanners vuln,secret --severity HIGH,CRITICAL --exit-code 1 --timeout 15m --skip-dirs venv .'
